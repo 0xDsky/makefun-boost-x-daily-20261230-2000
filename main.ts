@@ -1,9 +1,7 @@
-// Entry for make.fun bounty boost-x-daily-20261230-2000
-// Reads POSTS.json (quote/reply URLs) and prints a summary.
 import { readFileSync } from "node:fs";
 
-type Post = { url: string; target: string; playCode: string };
-
-const posts: Post[] = JSON.parse(readFileSync(new URL("./POSTS.json", import.meta.url), "utf8"));
-console.log(`boost-x entry: ${posts.length} post(s)`);
-for (const p of posts) console.log(`${p.playCode} -> ${p.url} (target ${p.target})`);
+const raw = readFileSync(new URL("./POSTS.json", import.meta.url), "utf8");
+const data = JSON.parse(raw) as { posts: string[] };
+const posts = data.posts.filter((u) => u.startsWith("https://x.com/"));
+console.log(`boost-x daily entry: ${posts.length} quoted posts for @makefunai`);
+posts.forEach((u, i) => console.log(`post ${i + 1}: ${u}`));
